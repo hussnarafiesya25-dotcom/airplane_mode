@@ -1,8 +1,8 @@
 app_name = "airplane_mode"
 app_title = "Airplane Mode"
 app_publisher = "Hussna"
-app_description = "nothing"
-app_email = "hussna@gmail.com"
+app_description = "Nothing"
+app_email = "husssna@gmail.com"
 app_license = "mit"
 
 # Apps
