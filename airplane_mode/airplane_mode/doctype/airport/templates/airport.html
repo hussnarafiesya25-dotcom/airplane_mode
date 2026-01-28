@@ -1,0 +1,69 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container mt-5">
+    <div class="mb-4">
+    </div>
+
+    <h2 class="mb-4">Airport</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0 text-white">{{ doc.airport_name or doc.name }}</h4>
+                </div>
+                <div class="card-body">
+                    {% if doc.code %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Code</small>
+                        <strong>{{ doc.code }}</strong>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.city %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">City</small>
+                        <span>{{ doc.city }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.country %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Country</small>
+                        <span>{{ doc.country }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if doc.shop %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Shops</small>
+                        <div class="mt-2">
+                            {% for shop in doc.shop %}
+                            <span class="badge bg-info me-2 mb-2">{{ shop.shop }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 8px;
+    }
+    .card-header h4 {
+        color: white !important;
+    }
+    .badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    .btn-secondary {
+        padding: 0.5rem 1.5rem;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container mt-5">
+    <div class="mb-4">
+    </div>
+
+    <h2 class="mb-4">Shop</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0 text-white">{{ doc.owner_shop_name or doc.name }}</h4>
+                </div>
+                <div class="card-body">
+                    {% if doc.airport %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Airport</small>
+                        <strong>{{ doc.airport }}</strong>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.airport_name %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Airport Name</small>
+                        <span>{{ doc.airport_name }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.location %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Location</small>
+                        <span>{{ doc.location }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.status %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Status</small>
+                        <span class="badge bg-success">{{ doc.status }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if doc.shop_type %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Shop Type</small>
+                        <span>{{ doc.shop_type }}</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Button Shop Rent -->
+                    <div class="mt-4">
+                        <a href="{{ '/shop-rent?shop=' + doc.name }}" class="btn btn-primary">
+                            <i class="fa fa-credit-card"></i> Pay Shop Rent
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 8px;
+    }
+    .card-header h4 {
+        color: white !important;
+    }
+    .badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    .btn-secondary, .btn-primary {
+        padding: 0.5rem 1.5rem;
+        border-radius: 5px;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+    .btn-primary:hover {
+        background-color: #0069d9;
+    }
+</style>
+{% endblock %}
